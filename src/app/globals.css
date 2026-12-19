@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --navy-950: #06122e;
+  --navy-900: #0b1f4d;
+  --navy-800: #133170;
+  --gold-600: #b8861b;
+  --gold-500: #d4a024;
+  --gold-100: #fbf3dc;
+  --saffron-600: #df6912;
+  --india-green-700: #0d6e26;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-serif {
+  font-family: var(--font-serif), var(--font-devanagari), Georgia, Cambria, serif;
+}
+
+/* Subtle institutional decorative lattice pattern */
+.bg-civic-pattern {
+  background-image: radial-gradient(rgba(212, 160, 36, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.bg-light-pattern {
+  background-image: radial-gradient(rgba(11, 31, 77, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle tricolor hairline divider inspired by Indian civic heritage */
+.tricolor-accent-bar {
+  background: linear-gradient(
+    90deg,
+    #df6912 0%,
+    #df6912 33%,
+    #ffffff 33%,
+    #d4a024 50%,
+    #ffffff 67%,
+    #0d6e26 67%,
+    #0d6e26 100%
+  );
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s ease-out both;
+}

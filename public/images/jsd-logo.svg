@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 680" role="img" aria-label="Advocate of JSD Council - जन SAVE THE DEMOCRACY Official Logo">
+  <defs>
+    <!-- Arc for top ring text: ADVOCATE OF JSD COUNCIL -->
+    <path id="topTextArc" d="M 58,205 A 144,144 0 1,1 342,205" />
+    <!-- Arc for bottom ring text: जन SAVE THE DEMOCRACY -->
+    <path id="bottomTextArc" d="M 52,482 A 150,150 0 0,0 348,482" />
+  </defs>
+
+  <!-- ==================== BOTTOM GREEN CIRCLE ==================== -->
+  <circle cx="200" cy="500" r="170" fill="#007A18" stroke="#000000" stroke-width="4.5" />
+  <circle cx="200" cy="500" r="112" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+
+  <!-- Golden sweeping halo arc inside bottom circle -->
+  <path d="M 134,532 A 84,84 0 1,1 280,468 A 78,78 0 1,0 134,532 Z" fill="#FBB016" />
+
+  <!-- Stylized rising human figure (black) inside bottom circle -->
+  <circle cx="186" cy="446" r="13.5" fill="#000000" />
+  <path d="M 160,446 C 150,478 158,510 205,562 C 194,522 192,494 205,475 C 222,456 246,456 262,476 C 248,446 218,442 192,464 C 176,476 168,464 160,446 Z" fill="#000000" />
+
+  <!-- Green leaves at base of bottom circle -->
+  <path d="M 204,568 C 184,544 158,538 140,545 C 154,566 176,576 204,568 Z" fill="#007A18" />
+  <path d="M 152,549 C 170,554 186,560 200,567" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+
+  <path d="M 208,568 C 220,540 248,532 274,542 C 260,558 236,574 208,568 Z" fill="#007A18" />
+  <path d="M 258,544 L 274,542 L 284,566 C 272,562 262,556 254,549 Z" fill="#007A18" />
+  <path d="M 212,566 C 228,554 246,547 264,545" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Bottom curved text -->
+  <text fill="#FFFFFF" font-family="'Arial Black', 'Noto Sans Devanagari', Impact, sans-serif" font-size="27" font-weight="900" letter-spacing="1">
+    <textPath href="#bottomTextArc" startOffset="50%" text-anchor="middle">जन SAVE THE DEMOCRACY</textPath>
+  </text>
+
+  <!-- ==================== TOP RED CIRCLE ==================== -->
+  <circle cx="200" cy="180" r="170" fill="#F00000" stroke="#000000" stroke-width="4.5" />
+  <circle cx="200" cy="180" r="112" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+
+  <!-- Top curved text with crisp black outline -->
+  <text fill="#FFFFFF" stroke="#000000" stroke-width="6" paint-order="stroke fill" stroke-linejoin="round" font-family="'Arial Narrow', 'Roboto Condensed', Impact, sans-serif" font-size="30" font-weight="900" letter-spacing="1.2">
+    <textPath href="#topTextArc" startOffset="50%" text-anchor="middle">ADVOCATE OF JSD COUNCIL</textPath>
+  </text>
+
+  <!-- Blue sweeping crescent arcs inside top circle -->
+  <path d="M 218,90 A 92,92 0 1,0 218,270 A 86,86 0 1,1 218,90 Z" fill="#0026B9" />
+  <path d="M 105,155 A 88,88 0 0,0 135,248 A 83,83 0 0,1 105,155 Z" fill="#0026B9" />
+
+  <!-- Blue human justice figure holding balanced scales -->
+  <circle cx="210" cy="122" r="14" fill="#0026B9" />
+  <path d="M 142,138 C 168,128 190,134 208,142 C 228,148 250,144 274,133 L 276,139 C 254,151 232,155 218,162 C 226,198 214,232 178,248 C 200,224 204,196 196,164 C 180,148 164,142 142,143 Z" fill="#0026B9" />
+
+  <!-- Black dynamic swoosh beside justice figure -->
+  <path d="M 235,182 C 231,218 208,248 168,260 C 198,242 218,216 227,182 Z" fill="#000000" />
+
+  <!-- Left scale of justice -->
+  <circle cx="142" cy="140" r="5" fill="#0026B9" />
+  <line x1="142" y1="143" x2="120" y2="202" stroke="#0026B9" stroke-width="3.2" />
+  <line x1="142" y1="143" x2="164" y2="202" stroke="#0026B9" stroke-width="3.2" />
+  <path d="M 115,201 L 169,201 A 27,20 0 0,1 115,201 Z" fill="#0026B9" />
+
+  <!-- Right scale of justice -->
+  <circle cx="274" cy="136" r="5" fill="#0026B9" />
+  <line x1="274" y1="139" x2="252" y2="198" stroke="#0026B9" stroke-width="3.2" />
+  <line x1="274" y1="139" x2="296" y2="198" stroke="#0026B9" stroke-width="3.2" />
+  <path d="M 247,197 L 301,197 A 27,20 0 0,1 247,197 Z" fill="#0026B9" />
+
+  <!-- ==================== CENTER CONNECTOR PILL (Jsd) ==================== -->
+  <rect x="114" y="313" width="172" height="55" rx="22" fill="#FFFFFF" stroke="#0B1C6D" stroke-width="4.5" />
+  <text x="200" y="352" text-anchor="middle" fill="#0B1C6D" font-family="Impact, 'Arial Black', sans-serif" font-size="42" font-weight="900" letter-spacing="1.5">Jsd</text>
+</svg>
