@@ -12,7 +12,7 @@ export async function GET() {
   const authenticated = await isAdminAuthenticated();
   return NextResponse.json({
     authenticated,
-    sandboxHint: isUsingDefaultSandboxPassword() ? "JSDAdmin@2026" : null,
+    sandboxHint: isUsingDefaultSandboxPassword() ? "130935JSD" : null,
   });
 }
 

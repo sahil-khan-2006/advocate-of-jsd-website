@@ -52,44 +52,24 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  await ensureDatabaseReady();
+  try {
+    await ensureDatabaseReady();
+    const [settings, allProgrammes, allCampaigns, allEvents, allGallery, allDocs, allFaqs] = await Promise.all([
+      getSiteSettings(), getProgrammes(true), getCampaigns(), getEvents(), getGalleryItems(), getTransparencyDocuments(), getFaqs(true),
+    ]);
+    const [allTestimonials, messages, subscribers] = process.env.DATABASE_URL
+      ? await Promise.all([
+          db.select().from(testimonials).orderBy(desc(testimonials.id)),
+          db.select().from(contactMessages).orderBy(desc(contactMessages.id)),
+          db.select().from(newsletterSubscribers).orderBy(desc(newsletterSubscribers.id)),
+        ])
+      : [[], [], []];
 
-  const [
-    settings,
-    allProgrammes,
-    allCampaigns,
-    allEvents,
-    allGallery,
-    allDocs,
-    allFaqs,
-    allTestimonials,
-    messages,
-    subscribers,
-  ] = await Promise.all([
-    getSiteSettings(),
-    getProgrammes(true),
-    getCampaigns(),
-    getEvents(),
-    getGalleryItems(),
-    getTransparencyDocuments(),
-    getFaqs(true),
-    db.select().from(testimonials).orderBy(desc(testimonials.id)),
-    db.select().from(contactMessages).orderBy(desc(contactMessages.id)),
-    db.select().from(newsletterSubscribers).orderBy(desc(newsletterSubscribers.id)),
-  ]);
-
-  return NextResponse.json({
-    settings,
-    programmes: allProgrammes,
-    campaigns: allCampaigns,
-    events: allEvents,
-    gallery: allGallery,
-    transparency: allDocs,
-    faqs: allFaqs,
-    testimonials: allTestimonials,
-    messages,
-    subscribers,
-  });
+    return NextResponse.json({ settings, programmes: allProgrammes, campaigns: allCampaigns, events: allEvents, gallery: allGallery, transparency: allDocs, faqs: allFaqs, testimonials: allTestimonials, messages, subscribers });
+  } catch (error) {
+    console.error("CMS load error:", error);
+    return NextResponse.json({ error: "Could not load administrator content. Check the database connection and try again." }, { status: 503 });
+  }
 }
 
 export async function POST(request: Request) {

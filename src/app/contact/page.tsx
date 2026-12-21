@@ -9,7 +9,6 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-import ContactFormClient from "@/components/ContactFormClient";
 import { getSocialPlatforms } from "@/components/SocialMediaIcons";
 import { getSiteSettings } from "@/lib/data";
 
@@ -168,9 +167,14 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            {/* Right: Interactive Contact Form */}
+            {/* Official enquiry form */}
             <div className="lg:col-span-7">
-              <ContactFormClient />
+              <div className="rounded-3xl border border-slate-200 bg-slate-50 p-8 sm:p-10">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#0d6e26]">Official Enquiry Form</span>
+                <h2 className="mt-2 font-serif text-2xl font-bold text-[#0b1f4d]">Send an official enquiry</h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">Use the Council’s official form for programme, partnership, and general enquiries.</p>
+                <a className="mt-6 inline-flex rounded-xl bg-[#0b1f4d] px-5 py-3 text-sm font-bold text-white" href="https://docs.google.com/forms/d/e/1FAIpQLSewt0oz1HF5aGN8_Tcbij5wh3tw5v1WS5UArK4oGaFKpdWGgQ/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Open official enquiry form</a>
+              </div>
             </div>
           </div>
 

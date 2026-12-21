@@ -13,7 +13,7 @@ function getSigningSecret(): string {
 }
 
 export function getExpectedAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "JSDAdmin@2026";
+  return process.env.ADMIN_PASSWORD || "130935JSD";
 }
 
 export function isUsingDefaultSandboxPassword(): boolean {

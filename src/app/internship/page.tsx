@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
-import { getSiteSettings } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Internship Curriculum",
@@ -33,7 +32,6 @@ const learningObjectives = [
 ];
 
 export default async function InternshipPage() {
-  const settings = await getSiteSettings();
   return (
     <div className="bg-white">
       <PageHeader badge="Curriculum & Training Manual" title="JSD Internship Programme" subtitle="The structure, project tracks and assessment below are transcribed from the supplied JSD Internship Curriculum & Training Manual." breadcrumbs={[{ label: "Internship" }]} />
@@ -86,9 +84,9 @@ export default async function InternshipPage() {
         </div>
 
         <div className="rounded-2xl bg-[#0b1f4d] p-7 text-white">
-          <h2 className="font-serif text-2xl font-bold">Ask about the current application process</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-200">The supplied manual does not include a current application link or dates. Contact the Council to confirm availability, eligibility and the applicable process.</p>
-          <div className="mt-5 flex flex-wrap gap-3"><a className="rounded-lg bg-[#d4a024] px-4 py-2.5 text-sm font-bold text-[#06122e]" href={`mailto:${settings.email}`}>Email {settings.email}</a><a className="rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white" href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, "")}`}>WhatsApp {settings.whatsapp}</a></div>
+          <h2 className="font-serif text-2xl font-bold">Join the internship waitlist</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-200">Register your interest in participating in the JSD internship programme.</p>
+          <div className="mt-5 flex flex-wrap gap-3"><a className="rounded-lg bg-[#d4a024] px-4 py-2.5 text-sm font-bold text-[#06122e]" href="https://docs.google.com/forms/d/e/1FAIpQLSdDdwtoX5ycUdmJTJ_rkZEWdyGt8XJ6QEwmZxAovNjrzMFR5A/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Join the internship waitlist</a></div>
         </div>
       </section>
     </div>

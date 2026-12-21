@@ -66,16 +66,15 @@ const TRANSPARENCY_CATEGORIES = [
 
 export default function AdminDashboardClient({
   initialAuthenticated,
-  sandboxHint,
 }: {
   initialAuthenticated: boolean;
-  sandboxHint: string | null;
 }) {
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<CmsBundle | null>(null);
+  const [loadError, setLoadError] = useState("");
   const [activeTab, setActiveTab] = useState<
     | "settings"
     | "programmes"
@@ -103,9 +102,11 @@ export default function AdminDashboardClient({
         return;
       }
       const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Could not load website content.");
       setData(json);
-    } catch {
-      showToast("err", "Failed to load CMS data.");
+      setLoadError("");
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Could not load website content.");
     } finally {
       setLoading(false);
     }
@@ -228,21 +229,6 @@ export default function AdminDashboardClient({
               />
             </div>
 
-            {sandboxHint && (
-              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-                <strong>Environment Note:</strong> Set{" "}
-                <code className="font-mono">ADMIN_PASSWORD</code> in environment variables for production. Default sandbox password:{" "}
-                <button
-                  type="button"
-                  onClick={() => setPassword(sandboxHint)}
-                  className="font-mono font-bold underline cursor-pointer"
-                >
-                  {sandboxHint}
-                </button>{" "}
-                (click to autofill).
-              </div>
-            )}
-
             <button
               type="submit"
               className="w-full py-3 rounded-xl bg-[#0b1f4d] hover:bg-[#133170] text-white font-bold text-sm transition cursor-pointer"
@@ -339,6 +325,13 @@ export default function AdminDashboardClient({
           {loading && !data ? (
             <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 text-sm text-slate-500">
               Loading CMS data...
+            </div>
+          ) : loadError ? (
+            <div className="rounded-2xl border border-red-200 bg-white p-8 text-center">
+              <AlertCircle className="mx-auto h-8 w-8 text-red-600" />
+              <h2 className="mt-3 text-lg font-bold text-slate-900">Website content could not be loaded</h2>
+              <p className="mt-2 text-sm text-slate-600">{loadError}</p>
+              <button type="button" onClick={fetchCmsData} className="mt-5 rounded-xl bg-[#0b1f4d] px-5 py-3 text-sm font-bold text-white">Try again</button>
             </div>
           ) : data ? (
             <>
@@ -1343,22 +1336,12 @@ function EventsGalleryManager({
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3">
-          <input
-            type="text"
-            required
-            placeholder="Image / YouTube Video URL * (or use Upload File)"
-            value={galForm.mediaUrl}
-            onChange={(e) =>
-              setGalForm({ ...galForm, mediaUrl: e.target.value })
-            }
-            className="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
-          />
           <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-[#0b1f4d] cursor-pointer">
             <Upload className="w-3.5 h-3.5" />
-            Upload File
+            Choose {galForm.mediaType === "image" ? "Photo" : "Video"}
             <input
               type="file"
-              accept="image/*,video/*"
+              accept={galForm.mediaType === "image" ? "image/*" : "video/*"}
               className="hidden"
               onChange={async (e) => {
                 const f = e.target.files?.[0];
@@ -1370,6 +1353,8 @@ function EventsGalleryManager({
               }}
             />
           </label>
+          {galForm.mediaType === "video" && <input type="url" required placeholder="Paste a YouTube or video link" value={galForm.mediaUrl} onChange={(e) => setGalForm({ ...galForm, mediaUrl: e.target.value })} className="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />}
+          {galForm.mediaType === "image" && galForm.mediaUrl && <span className="self-center text-sm text-emerald-800">Photo selected and ready to publish</span>}
         </div>
 
         <input

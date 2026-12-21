@@ -15,6 +15,8 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/programmes" className="rounded-xl bg-[#d4a024] px-5 py-3 font-bold text-[#06122e]">Explore project tracks</Link>
             <Link href="/internship" className="rounded-xl border border-white/40 px-5 py-3 font-bold text-white">Internship curriculum</Link>
+            <a href="https://docs.google.com/document/d/1hh2z3qQWMxDrMJ1u-bFW9wFXAGeuF2S6/edit?usp=drivesdk&ouid=105491214446675845296&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-white/40 px-5 py-3 font-bold text-white">Constitution of JSD Council</a>
+            <a href="https://docs.google.com/document/d/1K-anWUOtAUcoJs3REL-neWk1jiYruB6i/edit?usp=drivesdk&ouid=105491214446675845296&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-white/40 px-5 py-3 font-bold text-white">JSD Internship Manual</a>
           </div>
         </div>
       </section>

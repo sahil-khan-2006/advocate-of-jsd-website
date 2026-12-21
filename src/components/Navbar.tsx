@@ -18,7 +18,6 @@ import type { SiteSettings } from "@/db/schema";
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Programmes", href: "/programmes" },
   { label: "Campaigns", href: "/campaigns" },
   { label: "Events & Gallery", href: "/events-gallery" },
   { label: "Internship / Join Us", href: "/internship" },
@@ -125,12 +124,15 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
             {/* Right: Prominent CTA Buttons & Mobile Menu Trigger */}
             <div className="flex items-center gap-2.5 shrink-0">
               <Link
-                href="/internship"
+                href="https://chat.whatsapp.com/HH9HR6s79NlLoHXOhaLtMS"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold border-2 border-[#0b1f4d] text-[#0b1f4d] hover:bg-[#0b1f4d] hover:text-white transition shadow-xs"
               >
                 <UserPlus className="w-4 h-4" />
                 Join Us
               </Link>
+              <a href="https://script.google.com/macros/s/AKfycbyoTgFgQ9hz81NzEAkZNVHRXHmPvKOwE4-kHhqfoS6V-ThDbtvVm8JMFFqxHYre2hP0/exec" target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold border-2 border-[#0b1f4d] text-[#0b1f4d] hover:bg-[#0b1f4d] hover:text-white transition">Registration</a>
               <Link
                 href="/donation"
                 className="hidden xs:inline-flex sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold bg-gradient-to-r from-[#d4a024] to-[#b8861b] text-[#06122e] hover:from-[#dfad31] hover:to-[#c99524] transition shadow-sm"
@@ -216,13 +218,16 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
 
               <div className="pt-4 mt-3 border-t border-slate-200 grid grid-cols-2 gap-3">
                 <Link
-                  href="/internship"
+                  href="https://chat.whatsapp.com/HH9HR6s79NlLoHXOhaLtMS"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold border-2 border-[#0b1f4d] text-[#0b1f4d] hover:bg-[#0b1f4d] hover:text-white transition"
                 >
                   <UserPlus className="w-4 h-4" />
                   Join Us
                 </Link>
+                <a href="https://script.google.com/macros/s/AKfycbyoTgFgQ9hz81NzEAkZNVHRXHmPvKOwE4-kHhqfoS6V-ThDbtvVm8JMFFqxHYre2hP0/exec" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="inline-flex items-center justify-center px-3 py-2.5 rounded-lg text-xs font-semibold border-2 border-[#0b1f4d] text-[#0b1f4d] hover:bg-[#0b1f4d] hover:text-white transition">Registration</a>
                 <Link
                   href="/donation"
                   onClick={() => setMobileOpen(false)}
