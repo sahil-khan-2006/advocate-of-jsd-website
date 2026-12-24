@@ -132,7 +132,7 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
                 <UserPlus className="w-4 h-4" />
                 Join Us
               </Link>
-              <a href="https://script.google.com/macros/s/AKfycbyoTgFgQ9hz81NzEAkZNVHRXHmPvKOwE4-kHhqfoS6V-ThDbtvVm8JMFFqxHYre2hP0/exec" target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold border-2 border-[#0b1f4d] text-[#0b1f4d] hover:bg-[#0b1f4d] hover:text-white transition">Registration</a>
+              <a href="https://script.google.com/macros/s/AKfycbzb91lAKdcUBUj1ZM-IYnNws1F83NWeT3PF10Q5OWGO1wD6ZNAGkaS3Xy_yC2okVBc/exec" target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold border-2 border-[#0b1f4d] text-[#0b1f4d] hover:bg-[#0b1f4d] hover:text-white transition">Registration</a>
               <Link
                 href="/donation"
                 className="hidden xs:inline-flex sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold bg-gradient-to-r from-[#d4a024] to-[#b8861b] text-[#06122e] hover:from-[#dfad31] hover:to-[#c99524] transition shadow-sm"
@@ -227,7 +227,7 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
                   <UserPlus className="w-4 h-4" />
                   Join Us
                 </Link>
-                <a href="https://script.google.com/macros/s/AKfycbyoTgFgQ9hz81NzEAkZNVHRXHmPvKOwE4-kHhqfoS6V-ThDbtvVm8JMFFqxHYre2hP0/exec" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="inline-flex items-center justify-center px-3 py-2.5 rounded-lg text-xs font-semibold border-2 border-[#0b1f4d] text-[#0b1f4d] hover:bg-[#0b1f4d] hover:text-white transition">Registration</a>
+                <a href="https://script.google.com/macros/s/AKfycbzb91lAKdcUBUj1ZM-IYnNws1F83NWeT3PF10Q5OWGO1wD6ZNAGkaS3Xy_yC2okVBc/exec" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="inline-flex items-center justify-center px-3 py-2.5 rounded-lg text-xs font-semibold border-2 border-[#0b1f4d] text-[#0b1f4d] hover:bg-[#0b1f4d] hover:text-white transition">Registration</a>
                 <Link
                   href="/donation"
                   onClick={() => setMobileOpen(false)}
